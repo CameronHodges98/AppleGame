@@ -2,34 +2,54 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="public/assets/favicon.ico" />
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="styles.css">
     <title>Apple Catcher</title>
   </head>
   <body>
     <header>
-      <p>Phaser Demo | Apple Catcher</p>
+      <img src="assets/logo.png" alt="Logo" class="logo" />
+      <h1>Apple Catcher</h1>
     </header>
     <main>
       <canvas id="gameCanvas"></canvas>
       <div id="gameStartDiv" class="gameUI">
-        <h1>Apple Catcher</h1>
-        <p>You have 30 seconds to catch apples!</p>
-        <p>If you catch more than 10 apples you win.</p>
-        <p>If you catch less than 10 apples you lose.</p>
-        <p>Click the start button to begin.</p>
-        <button id="gameStartBtn"><p>Start</p></button>
+        <div class="ui-card">
+          <h1 class="title-glow">Apple Catcher</h1>
+          <div class="instructions">
+            <p>You have <strong>30 seconds</strong> to catch apples!</p>
+            <p>Catch <strong>10+ apples</strong> to win</p>
+            <p>Build combos for <strong>bonus points!</strong></p>
+            <p>Use <strong>arrow keys</strong> to move the basket</p>
+          </div>
+          <button id="gameStartBtn">Start Game</button>
+          <p class="high-score-label">Best Score: <span id="startHighScore">0</span></p>
+        </div>
       </div>
       <div id="gameEndDiv" class="gameUI">
-        <p>Game Over</p>
-        <h1>You <span id="gameWinLoseSpan"></span></h1>
-        <p>Refresh the page to play again!</p>
+        <div class="ui-card">
+          <p class="over-label">Game Over</p>
+          <h1 id="gameWinLoseSpan"></h1>
+          <div class="score-display">
+            <div class="score-item">
+              <span class="score-num" id="gameEndScoreSpan">0</span>
+              <span class="score-lbl">Score</span>
+            </div>
+            <div class="score-divider"></div>
+            <div class="score-item">
+              <span class="score-num" id="gameEndHighScoreSpan">0</span>
+              <span class="score-lbl">Best</span>
+            </div>
+          </div>
+          <button id="playAgainBtn">Play Again</button>
+        </div>
       </div>
     </main>
     <footer>
       <p>Created By Cameron Hodges 2025</p>
     </footer>
-    <script type="module" src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.88.2/dist/phaser.min.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
